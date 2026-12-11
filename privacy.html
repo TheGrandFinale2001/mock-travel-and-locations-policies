@@ -44,7 +44,8 @@
         <section aria-labelledby="on-device">
           <h2 id="on-device">Data on your device</h2>
           <p>The app stores your current route draft, named routes, waypoint and route settings, and preferences such as your selected map provider and map view on your Android device. A route can include coordinates you enter or select on the map. If you choose to use a Google search result in a route, the saved stop contains its Google Place ID. Search suggestions and Google preview locations are held temporarily during use.</p>
-          <p>The current route editor uses the points you enter or choose. It does not request Android location permission to obtain your device's GPS position. The app has no account sign-in.</p>
+          <p>The route editor uses your selected points. Publishing a simulation requires Android mock-location authorization and precise location permission so the app can confirm that Android received the simulated fixes. Visual Route Preview works without mock-location authorization. The app has no account sign-in.</p>
+          <p>Developer broadcast sharing is off by default. When enabled, eligible confirmed simulated fixes can be shared with a single app package you authorize and that is signed with the same signing identity. This sharing excludes Google-derived geometry.</p>
         </section>
         <section aria-labelledby="online-services">
           <h2 id="online-services">Maps, search and routing</h2>
@@ -52,6 +53,7 @@
             <div><dt>Map display</dt><dd>The app requests map content for the area shown on screen from the provider you select. Providers may receive the requested map area, IP address and technical request information. The Google Maps SDK may also process device and usage information as described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</dd></div>
             <div><dt>Destination search</dt><dd>When Google Places search is available and you use it, the app sends your search text to Google for suggestions. Selecting a result sends its Google Place ID to Google to look up the location for preview.</dd></div>
             <div><dt>Road routing</dt><dd>When Google Routes is configured and a road route is requested, the app sends the ordered route stops to Google, using coordinates or Google Place IDs as supported by the connection. The app displays Google-derived road geometry in the Google Maps view and keeps it out of saved routes and GPX exports.</dd></div>
+            <div><dt>Automatic terrain elevation</dt><dd>During eligible mock playback, the app can request Mapzen Terrain Tiles from Amazon Web Services to fill in missing altitude. AWS receives the requested tile area and ordinary network request data, including your IP address. The app sends tile identifiers instead of exact simulated coordinates and keeps Google-derived route geometry out of these requests. Android stores downloaded tiles in a bounded local cache. In Settings → Altitude and elevation you can turn off downloads, clear cached tiles, or select local terrain files.</dd></div>
           </dl>
           <p>This policy incorporates the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> for data Google processes through Google Maps, Places and Routes. If you use a different basemap, see the <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation Privacy Policy</a> or the <a href="https://openfreemap.org/">OpenFreeMap service information</a> as applicable.</p>
         </section>
