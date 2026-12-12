@@ -28,14 +28,14 @@
     <header class="document-header">
       <h1>Privacy Policy</h1>
       <p class="lede">How the Android app and this policy website handle data.</p>
-      <p class="updated">Last updated <time datetime="2026-12-11">December 11, 2026</time></p>
+      <p class="updated">Effective <time datetime="2026-12-12">December 12, 2026</time></p>
     </header>
     <div class="document-layout">
       <nav class="page-nav" aria-label="On this page">
         <p>On this page</p>
         <ul>
         <li><a href="#on-device">Data on your device</a></li>
-        <li><a href="#online-services">Maps, search and routing</a></li>
+        <li><a href="#online-services">Maps, search, routing and road data</a></li>
         <li><a href="#files">GPX files and data removal</a></li>
         <li><a href="#website">This website</a></li>
         </ul>
@@ -48,11 +48,13 @@
           <p>Developer broadcast sharing is off by default. When enabled, eligible confirmed simulated fixes can be shared with a single app package you authorize and that is signed with the same signing identity. This sharing excludes Google-derived geometry.</p>
         </section>
         <section aria-labelledby="online-services">
-          <h2 id="online-services">Maps, search and routing</h2>
+          <h2 id="online-services">Maps, search, routing and road data</h2>
           <dl class="services">
             <div><dt>Map display</dt><dd>The app requests map content for the area shown on screen from the provider you select. Providers may receive the requested map area, IP address and technical request information. The Google Maps SDK may also process device and usage information as described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</dd></div>
             <div><dt>Destination search</dt><dd>When Google Places search is available and you use it, the app sends your search text to Google for suggestions. Selecting a result sends its Google Place ID to Google to look up the location for preview.</dd></div>
-            <div><dt>Road routing</dt><dd>When Google Routes is configured and a road route is requested, the app sends the ordered route stops to Google, using coordinates or Google Place IDs as supported by the connection. The app displays Google-derived road geometry in the Google Maps view and keeps it out of saved routes and GPX exports.</dd></div>
+            <div><dt>Road routing</dt><dd>When the app uses Google Routes to calculate a route, it sends the ordered stops to Google as coordinates or Google Place IDs. The app displays Google-derived road geometry in Google Maps and excludes it from saved routes and GPX exports. When the app uses Overpass.ch Routing, it sends eligible waypoint coordinates and their order to Overpass.ch. Automatic routing selects one compatible provider per calculation from Google Routes and Overpass.ch Routing. OSRM and TomTom are explicit choices when available. Google Place IDs stay with Google. The routing provider receives the requesting IP address and other technical request information. The app can store Overpass.ch route geometry with locally saved routes and export it in GPX files with OpenStreetMap attribution. <a href="https://overpass.ch/legal/privacy">Overpass.ch Privacy Policy</a> · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap copyright and licence</a></dd></div>
+            <div><dt>Optional TomTom Routing and OSRM</dt><dd><p>If TomTom Routing is available and you select it, the app sends your ordered waypoint coordinates and the TomTom API key to TomTom to calculate a driving route. If FOSSGIS OSRM is available and you select it, the app sends your ordered waypoint coordinates to FOSSGIS. FOSSGIS does not require an API key for this service and says it records routing requests in its server log. Both providers receive normal network request information, including your IP address. These optional integrations use independently sourced points such as entered coordinates or points placed on a public map. Google Place IDs and Google-derived route data are outside these requests. <a href="https://www.tomtom.com/en-gb/privacy/">TomTom privacy information</a> · <a href="https://routing.openstreetmap.de/about.html">FOSSGIS service and privacy information</a></p><p>The app holds TomTom and FOSSGIS OSRM route geometry for the current editing or preview session. Saved routes can retain your authored stops. The app excludes these providers' route geometry from GPX export, static road-data requests, online terrain requests and Android mock-location publication. The app stores runtime API keys in Android Keystore-backed encrypted app storage. You can replace or remove them under Settings → API configuration. The device records request attempts for usage monitoring. Device counts can differ from the provider's account records. A manual TomTom connection test sends a fixed public two-point route and uses one Routing request. FOSSGIS receives the app identifier and policy-site address along with the request.</p></dd></div>
+            <div><dt>Automatic road data</dt><dd>When enabled for an eligible route, the app checks its local cache and can send the areas along the route to Overpass.ch to obtain missing OpenStreetMap road information, such as road classifications and posted speed limits. The app can group neighboring eligible regions into one request and reuse valid cached regions on subsequent preparations. Overpass.ch receives the requested areas, the requesting IP address and technical request information. The app keeps downloaded road data in a bounded local cache. In Road Simulation Settings you can turn off automatic road data and manage its local storage. The app excludes Google Places data and road geometry from Google Routes, TomTom and FOSSGIS OSRM from these road-data requests. <a href="https://overpass.ch/legal/privacy">Overpass.ch Privacy Policy</a> · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap copyright and licence</a></dd></div>
             <div><dt>Automatic terrain elevation</dt><dd>During eligible mock playback, the app can request Mapzen Terrain Tiles from Amazon Web Services to fill in missing altitude. AWS receives the requested tile area and ordinary network request data, including your IP address. The app sends tile identifiers instead of exact simulated coordinates and keeps Google-derived route geometry out of these requests. Android stores downloaded tiles in a bounded local cache. In Settings → Altitude and elevation you can turn off downloads, clear cached tiles, or select local terrain files.</dd></div>
           </dl>
           <p>This policy incorporates the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> for data Google processes through Google Maps, Places and Routes. If you use a different basemap, see the <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation Privacy Policy</a> or the <a href="https://openfreemap.org/">OpenFreeMap service information</a> as applicable.</p>
@@ -65,7 +67,8 @@
         <section aria-labelledby="website">
           <h2 id="website">This website</h2>
           <p>This static site contains no forms, analytics scripts or advertising. GitHub Pages hosts it. GitHub may process information about your visit, such as your IP address and browser details, as described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
-          <p>Use the <a href="https://github.com/TheGrandFinale2001/mock-travel-and-locations-policies/issues">public policy repository</a> to report a documentation issue. Avoid posting saved routes, credentials or personal information in public issues.</p>
+          <p>Contact the project at <a href="mailto:mocktravelandlocations@gmail.com">mocktravelandlocations@gmail.com</a>. Report documentation issues using the public policy repository. Avoid posting saved routes, credentials or personal information in public issues. <a href="https://github.com/TheGrandFinale2001/mock-travel-and-locations-policies/issues">Policy repository issues</a>
+</p>
         </section>
       </article>
     </div>
