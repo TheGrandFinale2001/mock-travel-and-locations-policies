@@ -36,6 +36,7 @@
         <ul>
         <li><a href="#on-device">Data on your device</a></li>
         <li><a href="#online-services">Maps, search, routing and road data</a></li>
+        <li><a href="#traffic-simulation">Traffic Simulation</a></li>
         <li><a href="#files">GPX files and data removal</a></li>
         <li><a href="#website">This website</a></li>
         </ul>
@@ -58,6 +59,13 @@
             <div><dt>Automatic terrain elevation</dt><dd>During eligible mock playback, the app can request Mapzen Terrain Tiles from Amazon Web Services to fill in missing altitude. AWS receives the requested tile area and ordinary network request data, including your IP address. The app sends tile identifiers instead of exact simulated coordinates and keeps Google-derived route geometry out of these requests. Android stores downloaded tiles in a bounded local cache. In Settings → Altitude and elevation you can turn off downloads, clear cached tiles, or select local terrain files.</dd></div>
           </dl>
           <p>This policy incorporates the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> for data Google processes through Google Maps, Places and Routes. If you use a different basemap, see the <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation Privacy Policy</a> or the <a href="https://openfreemap.org/">OpenFreeMap service information</a> as applicable.</p>
+        </section>
+        <section aria-labelledby="traffic-simulation">
+          <h2 id="traffic-simulation">Traffic Simulation</h2>
+          <p>For ordinary use, the app generates simulated congestion on your device. Simulated traffic intensity and route colors are saved as device preferences. Manual Simulation has separate traffic settings. Ordinary live acquisition from TomTom Traffic Flow and Traffic Incidents is currently disabled, including during playback and Route Preview. Other online services, such as the selected map, still operate as described in this policy.</p>
+          <p>Certain development builds support expressly authorized TomTom Traffic Flow and Incident Details tests. These tests use fixed public sample coordinates or a public corridor, the configured TomTom API key and ordinary network request information such as the requesting IP address. These tests do not send your saved routes, Google Place IDs, Google-derived geometry or location history. The app processes returned traffic geometry, speeds, delays, categories and timing information in memory to verify the integration. The test harness does not save raw provider responses to disk, attach them to saved routes or include them in GPX exports.</p>
+          <p>The project keeps private verification records, including sanitized test observations, selected measurements, test results and request-attempt ledgers. These records are separate from the returned traffic payloads and are not published with the policy website. The app records device-local request attempts separately for TomTom Routing, Traffic Flow and Incident Details. These counts can differ from provider-billed or account-wide totals. Opening Traffic Simulation Settings does not initiate a traffic request.</p>
+          <p><a href="https://www.tomtom.com/en-gb/privacy/">TomTom privacy information</a> · <a href="https://docs.tomtom.com/traffic-api/documentation/tomtom-maps/v1/traffic-flow/flow-segment-data">TomTom Traffic Flow documentation</a> · <a href="https://docs.tomtom.com/traffic-api/documentation/tomtom-maps/v1/traffic-incidents/incident-details">TomTom Traffic Incidents documentation</a></p>
         </section>
         <section aria-labelledby="files">
           <h2 id="files">GPX files and data removal</h2>
